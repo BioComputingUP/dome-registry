@@ -4,6 +4,10 @@
       <span class="hero-badge"><i class="bi bi-stars"></i> DOME Copilot</span>
       <h1>Generate a DOME annotation from a paper</h1>
       <p>Upload the article PDF (and, ideally, its DOI). The Copilot drafts every DOME field, you review and edit the result, then save it to the registry.</p>
+      <p class="ai-disclaimer-note">
+        <i class="bi bi-shield-check"></i>
+        Read about our <a routerLink="/about" fragment="ai-disclaimer">AI disclaimer</a> to see how your uploads and extracted data are handled.
+      </p>
       <ol class="stepper" aria-label="Progress">
         <li [class.active]="step === 'upload' || step === 'generating'" [class.done]="step === 'review'">
           <span class="dot">1</span> Upload

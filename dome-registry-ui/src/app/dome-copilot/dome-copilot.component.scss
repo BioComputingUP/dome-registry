@@ -49,6 +49,22 @@
     color: $color-white-70;
     margin: 0;
   }
+
+  .ai-disclaimer-note {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+
+    i {
+      color: $secondary;
+      margin-right: 0.3rem;
+    }
+
+    a {
+      color: $secondary;
+      font-weight: 600;
+      text-decoration: underline;
+    }
+  }
 }
 
 .stepper {

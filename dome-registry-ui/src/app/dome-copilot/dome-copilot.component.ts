@@ -2,7 +2,7 @@ import { Component, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { HttpErrorResponse } from '@angular/common/http';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Subject, finalize, takeUntil } from 'rxjs';
 import { ToastrService } from 'ngx-toastr';
 import { isValidField, Review } from 'dome-registry-core';
@@ -86,7 +86,7 @@ type Step = 'upload' | 'generating' | 'review';
   templateUrl: './dome-copilot.component.html',
   styleUrls: ['./dome-copilot.component.scss'],
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink],
 })
 export class DomeCopilotComponent implements OnDestroy {
   public readonly sections = SECTIONS;
