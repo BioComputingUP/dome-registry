@@ -187,6 +187,13 @@ export class ReviewService {
     return this.httpClient.get<number>(this.url + '/totalpub');
   }
 
+  // Insert a new review into the database (POST /review)
+  public createReview(review: Partial<Review>): Observable<Review> {
+    return this.httpClient
+      .post<{ review: Review }>(this.url, review)
+      .pipe(map((response) => response.review));
+  }
+
   // Create or update a review and insert it into the database
   public publishAnnotation(uuid: any) {
     //(url, review) : this.httpClient.post<Review>(url, review)

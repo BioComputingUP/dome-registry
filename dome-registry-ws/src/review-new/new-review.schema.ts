@@ -53,9 +53,7 @@ class ReviewNewModel implements ReviewNew {
     @Prop({ type: EvaluationSectionSchema, required: true })
     evaluation: EvaluationSection;
 
-    @Prop({ type: String, enum: ReviewState, default: ReviewState.Undefined })
-    reviewState?: ReviewState;
-
+   
     @Prop({ type: [String], required: false })
     tags: string[];
 

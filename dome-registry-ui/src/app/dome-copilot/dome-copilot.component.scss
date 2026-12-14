@@ -1,0 +1,618 @@
+@import '../../styles/variables';
+@import '../../styles/mixins';
+@import '../../styles/base';
+
+.copilot-page {
+  @include page-background-with-gradient;
+  min-height: 100vh;
+  color: $color-white;
+  font-family: $font-primary;
+  padding: 2rem 1rem 4rem;
+
+  // The background mixin paints ::before/::after layers over the page; keep them
+  // non-interactive and lift the content above them so it stays clickable.
+  &::after {
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------- Header ----------
+.copilot-hero {
+  max-width: 1100px;
+  margin: 0 auto 2rem;
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: rgba($secondary, 0.15);
+    color: $secondary;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  h1 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+  }
+
+  p {
+    max-width: 720px;
+    color: $color-white-70;
+    margin: 0;
+  }
+}
+
+.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0 0;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: $color-white-50;
+    font-weight: 500;
+
+    .dot {
+      display: inline-grid;
+      place-items: center;
+      width: 1.8rem;
+      height: 1.8rem;
+      border-radius: 50%;
+      border: 1px solid $color-white-30;
+      font-size: 0.85rem;
+    }
+
+    &.active {
+      color: $color-white;
+      .dot { background: $secondary; border-color: $secondary; }
+    }
+
+    &.done {
+      color: $color-white-70;
+      .dot { background: rgba($secondary, 0.25); border-color: $secondary; }
+    }
+  }
+}
+
+// ---------- Panels ----------
+.card-panel {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem;
+  border-radius: 16px;
+  background: $color-white-05;
+  border: 1px solid $color-white-12;
+  backdrop-filter: blur(8px);
+}
+
+.signin,
+.generating {
+  text-align: center;
+
+  > i {
+    font-size: 2.5rem;
+    color: $secondary;
+  }
+
+  h2 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    color: $color-white-70;
+  }
+}
+
+.field-label,
+.form-field label {
+  display: block;
+  margin: 1.25rem 0 0.5rem;
+  font-weight: 600;
+  color: $color-white-90;
+}
+
+.field-label:first-child {
+  margin-top: 0;
+}
+
+.text-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid $color-white-20;
+  background: rgba($color-black, 0.25);
+  color: $color-white;
+  font: inherit;
+  resize: vertical;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &::placeholder { color: $color-white-40; }
+
+  &:focus {
+    outline: none;
+    border-color: $secondary;
+    box-shadow: 0 0 0 3px rgba($secondary, 0.25);
+  }
+}
+
+.field-error {
+  margin-top: 0.4rem;
+  color: $secondary;
+  font-size: 0.85rem;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  border: 2px dashed $color-white-30;
+  border-radius: 14px;
+  text-align: center;
+  transition: border-color 0.15s ease, background 0.15s ease;
+
+  > i {
+    font-size: 2.2rem;
+    color: $color-white-70;
+  }
+
+  p { margin: 0; }
+
+  small { color: $color-white-50; }
+
+  &.drag-over {
+    border-color: $secondary;
+    background: rgba($secondary, 0.08);
+  }
+
+  &.has-file {
+    border-style: solid;
+    border-color: $color-white-20;
+    padding: 1rem;
+  }
+}
+
+.file-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+
+  > i {
+    font-size: 2rem;
+    color: #e5534b;
+  }
+
+  .file-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .file-name {
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .file-size {
+    color: $color-white-50;
+    font-size: 0.85rem;
+  }
+}
+
+.icon-btn {
+  border: none;
+  background: transparent;
+  color: $color-white-70;
+  padding: 0.4rem;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover { color: $color-white; background: $color-white-10; }
+}
+
+.alert-error {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 1.25rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba($logout-color, 0.15);
+  border: 1px solid rgba($logout-color, 0.4);
+  color: #ffb3b9;
+}
+
+// ---------- Buttons ----------
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn-primary-dome,
+.btn-outline-dome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, opacity 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn-primary-dome {
+  border: none;
+  background: $secondary;
+  color: $color-white;
+
+  &:hover:not(:disabled) { background: #e0570f; color: $color-white; }
+}
+
+.btn-outline-dome {
+  border: 1px solid $color-white-30;
+  background: transparent;
+  color: $color-white;
+
+  &:hover:not(:disabled) { background: $color-white-10; }
+}
+
+// ---------- Generating ----------
+.spinner,
+.btn-spinner {
+  border-radius: 50%;
+  border-style: solid;
+  border-color: $color-white-20;
+  border-top-color: $secondary;
+  animation: copilot-spin 0.9s linear infinite;
+}
+
+.spinner {
+  width: 3rem;
+  height: 3rem;
+  border-width: 4px;
+  margin: 0 auto;
+}
+
+.btn-spinner {
+  width: 1rem;
+  height: 1rem;
+  border-width: 2px;
+  border-top-color: $color-white;
+}
+
+.elapsed {
+  display: block;
+  margin: 0.5rem 0 1.25rem;
+  color: $color-white-50;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes copilot-spin {
+  to { transform: rotate(360deg); }
+}
+
+// ---------- Review ----------
+.review {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.ai-banner {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  background: #ffb020;
+  color: #1f1300;
+  border-left: 8px solid $secondary;
+  box-shadow: 0 8px 24px rgba($color-black, 0.35);
+
+  > i {
+    font-size: 2.2rem;
+    line-height: 1;
+  }
+
+  strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  p {
+    margin: 0.35rem 0 0;
+    font-size: 1rem;
+  }
+
+  .ai-banner-note {
+    font-size: 0.88rem;
+    opacity: 0.85;
+  }
+}
+
+.ai-reminder {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-right: auto;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #ffb020;
+  color: #1f1300;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.recommended-tag {
+  margin-left: 0.4rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: $color-white-12;
+  color: $color-white-70;
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.raw-output {
+  margin-bottom: 1.25rem;
+
+  summary {
+    cursor: pointer;
+    color: $color-white-70;
+  }
+
+  pre {
+    max-height: 300px;
+    overflow: auto;
+    margin-top: 0.5rem;
+    padding: 1rem;
+    border-radius: 10px;
+    background: rgba($color-black, 0.35);
+    color: $color-white-90;
+    font-size: 0.8rem;
+  }
+}
+
+.review-layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+
+  @media (max-width: 800px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.review-sidebar {
+  position: sticky;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  @media (max-width: 800px) {
+    position: static;
+  }
+}
+
+.score-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: $color-white-05;
+  border: 1px solid $color-white-12;
+
+  .score-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: $secondary;
+  }
+
+  .score-label {
+    color: $color-white-70;
+    font-size: 0.85rem;
+  }
+}
+
+.section-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+
+  @media (max-width: 800px) {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+}
+
+.section-tab {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: $color-white-70;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+
+  .tab-label { flex: 1; }
+
+  .tab-count {
+    font-size: 0.8rem;
+    color: $color-white-50;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &:hover { background: $color-white-05; color: $color-white; }
+
+  &.active {
+    background: $color-white-10;
+    border-color: $color-white-20;
+    color: $color-white;
+
+    i { color: $secondary; }
+  }
+}
+
+.review-form {
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  background: $color-white-05;
+  border: 1px solid $color-white-12;
+
+  @media (max-width: 600px) {
+    padding: 1.25rem 1rem;
+  }
+
+  fieldset {
+    border: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  legend {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+
+    i { color: $secondary; }
+  }
+}
+
+.form-field {
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  &.missing .text-input {
+    border-color: rgba($secondary, 0.55);
+    background: rgba($secondary, 0.06);
+  }
+}
+
+.missing-tag {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: rgba($secondary, 0.18);
+  color: $secondary;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.field-help {
+  margin-top: 0.35rem;
+  color: $color-white-50;
+  font-size: 0.82rem;
+}
+
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  padding: 1rem 0 0.25rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid $color-white-12;
+  background: linear-gradient(to top, $color-blue-dark 70%, transparent);
+}
+
+// File input is opened programmatically from the "Choose file" button
+.visually-hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+// ---------- Export ----------
+.export-box {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-radius: 14px;
+  background: $color-white-05;
+  border: 1px solid $color-white-12;
+
+  .export-title {
+    font-weight: 600;
+    color: $color-white-90;
+  }
+
+  small {
+    color: $color-white-50;
+  }
+}
+
+.export-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.export-btn {
+  flex: 1;
+  padding: 0.45rem 0;
+  border-radius: 8px;
+  border: 1px solid $color-white-30;
+  background: transparent;
+  color: $color-white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    border-color: $secondary;
+    background: rgba($secondary, 0.15);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: wait;
+  }
+}

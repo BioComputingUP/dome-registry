@@ -23,6 +23,7 @@ export interface Review {
     // User information
     user: User,
     // Whether review is public or not
+    
     // NOTE Private reviews can be accessed only by their owners or The Admin or the person in charge of the journal
     public: boolean,
     isAiGenerated: boolean,
@@ -150,6 +151,8 @@ export interface Publication extends Section {
     authors: string,
     // Tags list related to the annotation 
     tags?: string[] | undefined, 
+
+    // PubMed Central ID of the poublication
     pmcid: string, 
 
     

@@ -37,6 +37,7 @@
     "d3": "^7.9.0",
     "dome-registry-core": "file:../dome-registry-core",
     "gsap": "^3.13.0",
+    "jspdf": "^4.2.1",
     "lodash": "^4.17.21",
     "ngx-cookie-service": "^20.1.0",
     "ngx-matomo-client": "^8.0.0",
@@ -46,7 +47,6 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "typescript": "~5.x.x",
     "@angular-devkit/build-angular": "20.3.6",
     "@angular/cli": "~20.3.6",
     "@angular/compiler-cli": "~20.3.6",
@@ -59,6 +59,7 @@
     "karma-coverage": "~2.1.0",
     "karma-jasmine": "~4.0.0",
     "karma-jasmine-html-reporter": "~1.7.0",
-    "tslib": "^2.5.0"
+    "tslib": "^2.5.0",
+    "typescript": "~5.x.x"
   }
 }

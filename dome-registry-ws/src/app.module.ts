@@ -18,6 +18,7 @@ import { ApicuronModule } from "./apicuron-sub/apicuron-sub.module";
 import { EmailModule } from "./Email-system/email-client.module";
 import { MailerModule } from "@nestjs-modules/mailer";
 import {newReviewModule} from "./review-new/new-review.module";
+import { DomeCopilotModule } from "./dome-copilot/dome-copilot.module";
 
 import {StatModule} from "./stat/stat.module";
 @Module({
@@ -74,6 +75,7 @@ import {StatModule} from "./stat/stat.module";
         EmailModule,
         jsonldModule,
         newReviewModule,
+        DomeCopilotModule,
   
        
         StatModule

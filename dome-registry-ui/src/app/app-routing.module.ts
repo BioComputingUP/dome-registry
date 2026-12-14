@@ -17,6 +17,7 @@ import { TeamsComponent } from './teams/teams.component';
 import { GovernanceComponent } from './governance/governance.component';
 import { WidgetResolverService } from './services/widget-script.guard';
 import { PageEditNewComponent } from './page-edit-new/page-edit-new.component';
+import { DomeCopilotComponent } from './dome-copilot/dome-copilot.component';
 
 // Define default parameters
 const params: Route = {
@@ -36,11 +37,13 @@ export const routes: Routes = [
   // Define path to search page
   { ...params, path: 'search', component: ProfessionalSearchComponent },
   // Define path to create new review
- // { ...params, path: 'review-new/:shortid', component: PageEditNewComponent },
+  { ...params, path: 'review-new/:shortid', component: PageEditNewComponent },
   // Define path to list of reviews
   { ...params, path: 'review', component: SubmissionPageComponent },
   // Define path to edit page, with id
   { ...params, path: 'review/:shortid', component: PageEditModernComponent },
+  // Define path to the DOME Copilot (AI-assisted annotation)
+  { ...params, path: 'copilot', component: DomeCopilotComponent },
   // Define a path to DSW
   {...params,path:'DSW', component: SubmissionPageComponent},
   // set path to about page

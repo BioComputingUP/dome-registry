@@ -12,10 +12,10 @@ type ReviewDocument = Review & mongoose.Document;
     discriminatorKey: 'public'
 })
 class Review {
-    @Prop({ required : false})
+    @Prop({ required : true, unique:true })
     shortid: string; 
 
-    @Prop({ required: true })
+    @Prop({ required: true, unique:true })
     uuid: string;
 
     @Prop({ type: Date, required: true })
