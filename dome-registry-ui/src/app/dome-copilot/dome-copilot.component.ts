@@ -91,11 +91,15 @@ type Step = 'upload' | 'generating' | 'review';
 export class DomeCopilotComponent implements OnDestroy {
   public readonly sections = SECTIONS;
   public readonly maxPdfSize = 50 * 1024 * 1024;
+  public readonly maxSupplementary = 10;
 
   public step: Step = 'upload';
   public activeSection: DomeSection = 'publication';
   public pdf?: File;
+  // Optional supplementary PDFs, sent to the Copilot after the main article
+  public supplementary: File[] = [];
   public dragOver = false;
+  public supplementaryDragOver = false;
   public error = '';
   public saving = false;
   public filled = 0;
@@ -163,15 +167,74 @@ export class DomeCopilotComponent implements OnDestroy {
   private setPdf(file?: File): void {
     this.error = '';
     if (!file) return;
-    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
-      this.error = 'Please choose a PDF file.';
-      return;
-    }
-    if (file.size > this.maxPdfSize) {
-      this.error = 'The PDF is larger than 50 MB.';
+    const problem = this.checkPdf(file);
+    if (problem) {
+      this.error = problem;
       return;
     }
     this.pdf = file;
+  }
+
+  public onSupplementarySelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.addSupplementary(input.files);
+    input.value = '';
+  }
+
+  public onSupplementaryDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.supplementaryDragOver = false;
+    this.addSupplementary(event.dataTransfer?.files);
+  }
+
+  public onSupplementaryDragOver(event: DragEvent): void {
+    event.preventDefault();
+    // Supplementary material can only be added once the paper is uploaded
+    if (!this.pdf) {
+      if (event.dataTransfer) event.dataTransfer.dropEffect = 'none';
+      return;
+    }
+    this.supplementaryDragOver = true;
+  }
+
+  public removeSupplementary(index: number): void {
+    this.supplementary.splice(index, 1);
+  }
+
+  private addSupplementary(files?: FileList | null): void {
+    this.error = '';
+    if (!files?.length) return;
+    if (!this.pdf) {
+      this.error = 'Add the paper PDF before adding supplementary material.';
+      return;
+    }
+    const problems: string[] = [];
+    for (const file of Array.from(files)) {
+      const problem = this.checkPdf(file);
+      if (problem) {
+        problems.push(problem);
+        continue;
+      }
+      // Skip files that were already added
+      if (this.supplementary.some((f) => f.name === file.name && f.size === file.size)) continue;
+      if (this.supplementary.length >= this.maxSupplementary) {
+        problems.push(`You can add up to ${this.maxSupplementary} supplementary files.`);
+        break;
+      }
+      this.supplementary.push(file);
+    }
+    this.error = problems.join(' ');
+  }
+
+  // Returns an error message when the file is not an acceptable PDF
+  private checkPdf(file: File): string {
+    if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+      return `${file.name} is not a PDF file.`;
+    }
+    if (file.size > this.maxPdfSize) {
+      return `${file.name} is larger than 50 MB.`;
+    }
+    return '';
   }
 
   public generate(): void {
@@ -183,7 +246,7 @@ export class DomeCopilotComponent implements OnDestroy {
     this.step = 'generating';
     this.startTimer();
 
-    this.copilotService.generate(this.pdf, doi).pipe(
+    this.copilotService.generate(this.pdf, this.supplementary, doi).pipe(
       takeUntil(this.cancel$),
       finalize(() => this.stopTimer()),
     ).subscribe({
@@ -255,6 +318,7 @@ export class DomeCopilotComponent implements OnDestroy {
   public startOver(): void {
     this.draftForm.reset();
     this.pdf = undefined;
+    this.supplementary = [];
     this.uploadForm.reset();
     this.raw = undefined;
     this.filled = 0;

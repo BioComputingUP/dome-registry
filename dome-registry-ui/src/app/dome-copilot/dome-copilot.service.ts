@@ -25,10 +25,14 @@ export class DomeCopilotService {
 
   constructor(private readonly httpClient: HttpClient) {}
 
-  // Send the PDF and DOI to the Copilot and get back a DOME annotation draft
-  public generate(pdf: File, doi: string): Observable<CopilotResponse> {
+  // Send the article PDF, any supplementary PDFs and the DOI to the Copilot
+  // and get back a DOME annotation draft
+  public generate(pdf: File, supplementary: File[], doi: string): Observable<CopilotResponse> {
     const body = new FormData();
     body.append('pdf', pdf, pdf.name);
+    for (const file of supplementary) {
+      body.append('supplementary', file, file.name);
+    }
     body.append('doi', doi);
     return this.httpClient.post<CopilotResponse>(this.url, body);
   }

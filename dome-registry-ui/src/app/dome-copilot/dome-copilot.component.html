@@ -45,7 +45,7 @@
              (drop)="onDrop($event)">
           <ng-container *ngIf="!pdf; else fileChosen">
             <i class="bi bi-cloud-arrow-up"></i>
-            <p><strong>Drag &amp; drop the PDF here</strong> or</p>
+            <p><strong>Drag &amp; drop the paper in PDF format here</strong> or</p>
             <button type="button" class="btn-outline-dome" (click)="pdfInput.click()">Choose file</button>
             <small>PDF only, up to 50 MB</small>
           </ng-container>
@@ -60,6 +60,34 @@
             </div>
           </ng-template>
         </div>
+
+        <label class="field-label">Supplementary material <span class="optional-tag">Optional</span></label>
+        <input #supplementaryInput class="visually-hidden-input" type="file" accept="application/pdf,.pdf" multiple (change)="onSupplementarySelected($event)" tabindex="-1" aria-hidden="true">
+        <div class="dropzone dropzone-compact"
+             [class.disabled]="!pdf"
+             [attr.aria-disabled]="!pdf"
+             [class.drag-over]="supplementaryDragOver"
+             (dragover)="onSupplementaryDragOver($event)"
+             (dragleave)="supplementaryDragOver = false"
+             (drop)="onSupplementaryDrop($event)">
+          <div class="file-chip" *ngFor="let file of supplementary; let i = index">
+            <i class="bi bi-file-earmark-pdf"></i>
+            <div class="file-meta">
+              <span class="file-name">{{ file.name }}</span>
+              <span class="file-size">{{ (file.size / 1024 / 1024) | number:'1.1-1' }} MB</span>
+            </div>
+            <button type="button" class="icon-btn" (click)="removeSupplementary(i)" [attr.aria-label]="'Remove ' + file.name"><i class="bi bi-x-lg"></i></button>
+          </div>
+          <ng-container *ngIf="supplementary.length < maxSupplementary">
+            <p *ngIf="!pdf"><strong>Add the paper first</strong> to upload supplementary material</p>
+            <p *ngIf="pdf"><strong>Drag &amp; drop supplementary PDFs here</strong> or</p>
+            <button type="button" class="btn-outline-dome" [disabled]="!pdf" (click)="supplementaryInput.click()">
+              {{ supplementary.length ? 'Add more files' : 'Choose files' }}
+            </button>
+            <small>PDF only, up to {{ maxSupplementary }} files, 50 MB each</small>
+          </ng-container>
+        </div>
+        <div class="field-help">Supplementary information often holds dataset, hyperparameter and evaluation details that help the Copilot fill more fields.</div>
 
         <label class="field-label" for="copilot-doi">DOI <span class="recommended-tag">Recommended</span></label>
         <input id="copilot-doi" type="text" class="text-input" formControlName="doi" placeholder="10.1038/s41592-021-01205-4" autocomplete="off">
@@ -85,7 +113,7 @@
     <section class="card-panel generating" *ngIf="step === 'generating'" aria-live="polite">
       <div class="spinner" aria-hidden="true"></div>
       <h2>Reading the paper…</h2>
-      <p>The Copilot is extracting the DOME fields from <strong>{{ pdf?.name }}</strong>. This usually takes a few minutes, so keep this page open.</p>
+      <p>The Copilot is extracting the DOME fields from <strong>{{ pdf?.name }}</strong><ng-container *ngIf="supplementary.length"> and {{ supplementary.length }} supplementary file{{ supplementary.length === 1 ? '' : 's' }}</ng-container>. This usually takes a few minutes, so keep this page open.</p>
       <span class="elapsed">Elapsed {{ formatElapsed() }}</span>
       <button type="button" class="btn-outline-dome" (click)="cancelGeneration()">Cancel</button>
     </section>

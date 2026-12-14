@@ -33,6 +33,11 @@ export const COPILOT_OUTPUT_ORDER: [DomeSection, string][] = [
 export type DomeSection = keyof typeof DOME_FIELDS;
 export type DomeDraft = Record<DomeSection, Record<string, string>>;
 
+export interface CopilotInputFile {
+  buffer: Buffer;
+  name: string;
+}
+
 export interface CopilotResult {
   // Generated annotation, shaped like a review (publication, dataset, ...)
   review: DomeDraft;
@@ -58,7 +63,8 @@ export class DomeCopilotService {
     return config;
   }
 
-  async extractData(pdfBuffer: Buffer, doi: string, fileName = 'document.pdf'): Promise<CopilotResult> {
+  // Send the article PDF (first) and any supplementary PDFs to the Copilot
+  async extractData(pdfs: CopilotInputFile[], doi: string): Promise<CopilotResult> {
     let raw: unknown;
     try {
       const { url, username, password } = this.gradioConfig();
@@ -66,13 +72,10 @@ export class DomeCopilotService {
         auth: [username, password],
       });
 
-      const pdfFile = new File([new Uint8Array(pdfBuffer)], fileName, {
-        type: 'application/pdf',
-      });
-      const result = await app.predict('/generate_dome', [
-        [handle_file(pdfFile)],
-        doi,
-      ]);
+      const files = pdfs.map(({ buffer, name }) =>
+        handle_file(new File([new Uint8Array(buffer)], name || 'document.pdf', { type: 'application/pdf' }))
+      );
+      const result = await app.predict('/generate_dome', [files, doi]);
       raw = result.data;
     } catch (error: any) {
       this.logger.error('Gradio Connection Error', error?.stack ?? error);

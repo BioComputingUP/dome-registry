@@ -204,6 +204,51 @@
   }
 }
 
+// Supplementary material: orange accent, to set it apart from the main paper
+.dropzone-compact {
+  padding: 1.25rem 1rem;
+  border-color: rgba($secondary, 0.45);
+  background: rgba($secondary, 0.04);
+
+  p strong { color: $secondary; }
+
+  .file-chip > i { color: $secondary; }
+
+  .btn-outline-dome {
+    border-color: rgba($secondary, 0.6);
+    color: $secondary;
+
+    &:hover:not(:disabled) { background: rgba($secondary, 0.1); }
+  }
+
+  &.drag-over {
+    border-color: $secondary;
+    background: rgba($secondary, 0.1);
+  }
+
+  // Locked until the paper PDF has been added
+  &.disabled {
+    opacity: 0.5;
+    border-color: $color-white-20;
+
+    button:disabled { cursor: not-allowed; }
+  }
+
+  .file-chip {
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid $color-white-10;
+
+    > i { font-size: 1.5rem; }
+  }
+}
+
+.optional-tag {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: $color-white-50;
+}
+
 .file-chip {
   display: flex;
   align-items: center;
