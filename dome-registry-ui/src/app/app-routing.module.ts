@@ -18,6 +18,7 @@ import { GovernanceComponent } from './governance/governance.component';
 import { WidgetResolverService } from './services/widget-script.guard';
 import { PageEditNewComponent } from './page-edit-new/page-edit-new.component';
 import { DomeCopilotComponent } from './dome-copilot/dome-copilot.component';
+import { DepositTokensComponent } from './deposit-tokens/deposit-tokens.component';
 
 // Define default parameters
 const params: Route = {
@@ -44,6 +45,8 @@ export const routes: Routes = [
   { ...params, path: 'review/:shortid', component: PageEditModernComponent },
   // Define path to the DOME Copilot (AI-assisted annotation)
   { ...params, path: 'copilot', component: DomeCopilotComponent },
+  // Define path to the deposit tokens of the signed-in user
+  { ...params, path: 'tokens', component: DepositTokensComponent },
   // Define a path to DSW
   {...params,path:'DSW', component: SubmissionPageComponent},
   // set path to about page
