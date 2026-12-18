@@ -1,5 +1,286 @@
+// Same look as the DOME Copilot page (dome-copilot.component.scss).
+@import '../../styles/variables';
+@import '../../styles/mixins';
+@import '../../styles/base';
+
 .tokens-page {
-  max-width: 820px;
-  padding-top: 2rem;
-  padding-bottom: 3rem;
+  @include page-background-with-gradient;
+  min-height: 100vh;
+  color: $color-white;
+  font-family: $font-primary;
+  padding: 2rem 1rem 4rem;
+
+  &::after {
+    pointer-events: none;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  a:not(.btn-primary-dome) {
+    color: $secondary;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.tokens-hero {
+  max-width: 720px;
+  margin: 0 auto 2rem;
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    background: rgba($secondary, 0.15);
+    color: $secondary;
+    font-weight: 600;
+    font-size: 0.85rem;
+  }
+
+  h1 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
+    font-weight: 700;
+  }
+
+  p {
+    color: $color-white-70;
+    margin: 0;
+  }
+}
+
+.card-panel {
+  max-width: 720px;
+  margin: 0 auto 1.5rem;
+  padding: 2rem;
+  border-radius: 16px;
+  background: $color-white-05;
+  border: 1px solid $color-white-12;
+  backdrop-filter: blur(8px);
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  &.new-token {
+    border-color: rgba($secondary, 0.6);
+  }
+}
+
+.signin {
+  text-align: center;
+
+  > i {
+    font-size: 2.5rem;
+    color: $secondary;
+  }
+
+  h2 {
+    margin: 0.75rem 0 0.5rem;
+    font-size: 1.4rem;
+  }
+
+  p {
+    color: $color-white-70;
+  }
+}
+
+.muted {
+  color: $color-white-70;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.9rem;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    color: $color-white-90;
+  }
+
+  .dot {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 1.8rem;
+    height: 1.8rem;
+    border-radius: 50%;
+    background: $secondary;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+}
+
+.field-help {
+  display: block;
+  margin-top: 0.35rem;
+  color: $color-white-50;
+  font-size: 0.82rem;
+
+  &.note {
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+    color: $color-white-70;
+
+    i {
+      color: $secondary;
+      margin-right: 0.3rem;
+    }
+  }
+}
+
+.text-input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid $color-white-20;
+  background: rgba($color-black, 0.25);
+  color: $color-white;
+  font: inherit;
+  height: 3rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    outline: none;
+    border-color: $secondary;
+    box-shadow: 0 0 0 3px rgba($secondary, 0.25);
+  }
+
+  &.mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  option {
+    color: $color-black;
+  }
+}
+
+.copy-row {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+
+  .text-input {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+.token-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid $color-white-12;
+
+    &:first-child {
+      border-top: 1px solid $color-white-12;
+    }
+  }
+}
+
+.token-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+
+  .form-field {
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: $color-white-90;
+    }
+
+    &.name { flex: 2 1 220px; }
+    &.days { flex: 1 1 130px; }
+  }
+}
+
+.alert-error {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 10px;
+  background: rgba($logout-color, 0.15);
+  border: 1px solid rgba($logout-color, 0.4);
+  color: #ffb3b9;
+
+  span { flex: 1; }
+}
+
+.btn-primary-dome,
+.btn-outline-dome {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, opacity 0.15s ease;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.small {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}
+
+.btn-primary-dome {
+  border: none;
+  background: $secondary;
+  color: $color-white;
+
+  &:hover:not(:disabled) { background: #e0570f; color: $color-white; }
+}
+
+.btn-outline-dome {
+  border: 1px solid $color-white-30;
+  background: transparent;
+  color: $color-white;
+
+  &:hover:not(:disabled) { background: $color-white-10; }
+
+  &.danger {
+    border-color: rgba($logout-color, 0.6);
+    color: #ffb3b9;
+
+    &:hover:not(:disabled) { background: rgba($logout-color, 0.15); }
+  }
+}
+
+@media (max-width: 540px) {
+  .card-panel { padding: 1.25rem; }
+  .copy-row { flex-direction: column; }
+  .token-form .btn-primary-dome { width: 100%; }
 }

@@ -1,73 +1,76 @@
-<div class="container tokens-page">
-  <h1>Deposition tokens</h1>
-  <p class="lead">A deposition token lets <a href="https://copilot.dome-ml.org" target="_blank" rel="noopener">DOME Copilot<span class="visually-hidden"> (opens in a new tab)</span></a> save entries to your account, so you can finish them here.</p>
+<div class="tokens-page">
+  <header class="tokens-hero">
+    <span class="hero-badge"><i class="bi bi-key"></i> Deposition tokens</span>
+    <h1>Save entries from DOME Copilot</h1>
+    <p>A deposition token lets <a href="https://copilot.dome-ml.org" target="_blank" rel="noopener">DOME Copilot<span class="visually-hidden"> (opens in a new tab)</span></a> save entries to your account, so you can finish them here.</p>
+  </header>
 
-  <section class="card p-4 text-center" *ngIf="!user?.auth; else signedIn">
-    <h2 class="h5">Sign in to manage your tokens</h2>
+  <section class="card-panel signin" *ngIf="!user?.auth; else signedIn">
+    <i class="bi bi-person-lock"></i>
+    <h2>Sign in to manage your tokens</h2>
     <p>Tokens belong to your ORCID account.</p>
-    <a class="btn btn-primary align-self-center px-4" [href]="login"><i class="bi bi-box-arrow-in-right"></i> Sign in with ORCID</a>
+    <a class="btn-primary-dome" [href]="login"><i class="bi bi-box-arrow-in-right"></i> Sign in with ORCID</a>
   </section>
 
   <ng-template #signedIn>
-    <section class="card p-4 mb-4">
-      <h2 class="h5">How it works</h2>
-      <ol class="mb-0">
-        <li>Make a token here and paste it into <a href="https://copilot.dome-ml.org" target="_blank" rel="noopener">DOME Copilot<span class="visually-hidden"> (opens in a new tab)</span></a> at copilot.dome-ml.org.</li>
-        <li>When you save in the Copilot, the entry is added to your account as private.</li>
-        <li>Open it here to check it and submit it to be reviewed and released on the DOME Registry.</li>
+    <section class="card-panel">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><span class="dot">1</span><span>Make a token here and paste it into <a href="https://copilot.dome-ml.org" target="_blank" rel="noopener">DOME Copilot<span class="visually-hidden"> (opens in a new tab)</span></a> at copilot.dome-ml.org.</span></li>
+        <li><span class="dot">2</span><span>When you save in the Copilot, the entry is added to your account as private.</span></li>
+        <li><span class="dot">3</span><span>Open it here to check it and submit it to be reviewed and released on the DOME Registry.</span></li>
       </ol>
-      <p class="text-muted small mt-3 mb-0">A token can only add private entries. It cannot change, publish or delete anything. Cancel it at any time.</p>
+      <p class="field-help note"><i class="bi bi-shield-check"></i> A token can only add private entries. It cannot change, publish or delete anything. Cancel it at any time.</p>
     </section>
 
-    <section class="card p-4 mb-4 border-success" *ngIf="newToken" aria-live="polite">
-      <h2 class="h5">Copy this token now</h2>
-      <p>It is shown only once. If you lose it, cancel it and make a new one.</p>
-      <div class="input-group mb-3">
-        <input class="form-control font-monospace" type="text" [value]="newToken" readonly aria-label="Your new deposition token" (focus)="$any($event.target).select()">
-        <button class="btn btn-outline-primary" type="button" (click)="copy()"><i class="bi bi-clipboard"></i> Copy</button>
+    <section class="card-panel new-token" *ngIf="newToken" aria-live="polite">
+      <h2>Copy this token now</h2>
+      <p class="muted">It is shown only once. If you lose it, cancel it and make a new one.</p>
+      <div class="copy-row">
+        <input class="text-input mono" type="text" [value]="newToken" readonly aria-label="Your new deposition token" (focus)="$any($event.target).select()">
+        <button class="btn-primary-dome" type="button" (click)="copy()"><i class="bi bi-clipboard"></i> Copy</button>
       </div>
-      <button class="btn btn-secondary btn-sm align-self-start" type="button" (click)="newToken = ''">I have copied it</button>
+      <button class="btn-outline-dome" type="button" (click)="newToken = ''">I have copied it</button>
     </section>
 
-    <section class="card p-4 mb-4">
-      <h2 class="h5">Your tokens</h2>
-      <p *ngIf="loading" class="text-muted">Loading...</p>
-      <div *ngIf="loadError" class="alert alert-warning d-flex justify-content-between align-items-center" role="alert">
+    <section class="card-panel">
+      <h2>Your tokens</h2>
+      <p *ngIf="loading" class="muted">Loading...</p>
+      <div *ngIf="loadError" class="alert-error" role="alert">
+        <i class="bi bi-exclamation-triangle"></i>
         <span>{{ loadError }}</span>
-        <button class="btn btn-sm btn-outline-secondary" type="button" (click)="load()">Try again</button>
+        <button class="btn-outline-dome small" type="button" (click)="load()">Try again</button>
       </div>
-      <ul class="list-group mb-3" *ngIf="!loading && tokens.length">
-        <li class="list-group-item d-flex justify-content-between align-items-center" *ngFor="let token of tokens">
+      <ul class="token-list" *ngIf="!loading && tokens.length">
+        <li *ngFor="let token of tokens">
           <div>
-            <strong>{{ token.name }}</strong><br>
-            <span class="text-muted small">
+            <strong>{{ token.name }}</strong>
+            <span class="field-help">
               Ends on {{ token.expires | date: 'd MMM y' }}.
               {{ token.lastUsed ? 'Last used on ' + (token.lastUsed | date: 'd MMM y') : 'Not used yet' }}.
             </span>
           </div>
-          <button class="btn btn-sm btn-outline-danger" type="button" (click)="revoke(token)">
+          <button class="btn-outline-dome small danger" type="button" (click)="revoke(token)">
             Cancel<span class="visually-hidden"> {{ token.name }}</span>
           </button>
         </li>
       </ul>
-      <p *ngIf="!loading && !loadError && !tokens.length" class="text-muted">You have no tokens.</p>
+      <p *ngIf="!loading && !loadError && !tokens.length" class="muted">You have no tokens.</p>
 
-      <form class="row g-2 align-items-end" (ngSubmit)="create()">
-        <div class="col-sm-6">
-          <label class="form-label" for="token-name">Name of the new token</label>
-          <input id="token-name" class="form-control" name="name" maxlength="60" [(ngModel)]="name" required>
+      <form class="token-form" (ngSubmit)="create()">
+        <div class="form-field name">
+          <label for="token-name">Name of the new token</label>
+          <input id="token-name" class="text-input" name="name" maxlength="60" [(ngModel)]="name" required>
         </div>
-        <div class="col-sm-3">
-          <label class="form-label" for="token-days">Ends after</label>
-          <select id="token-days" class="form-select" name="days" [(ngModel)]="days">
+        <div class="form-field days">
+          <label for="token-days">Ends after</label>
+          <select id="token-days" class="text-input" name="days" [(ngModel)]="days">
             <option *ngFor="let d of dayChoices" [ngValue]="d">{{ d }} days</option>
           </select>
         </div>
-        <div class="col-sm-3">
-          <button class="btn btn-primary w-100" type="submit" [disabled]="creating">Generate token</button>
-        </div>
+        <button class="btn-primary-dome" type="submit" [disabled]="creating"><i class="bi bi-key"></i> Generate token</button>
       </form>
-      <p class="text-muted small mt-2 mb-0">You can have 5 tokens at a time.</p>
+      <p class="field-help">You can have 5 tokens at a time.</p>
     </section>
   </ng-template>
 </div>
