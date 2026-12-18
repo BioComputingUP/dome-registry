@@ -23,7 +23,7 @@ const MONGO = process.env.DEPOSIT_TEST_MONGO;
 const describeDb = MONGO && /deposit_test/.test(MONGO) ? describe : describe.skip;
 const SECRET = 'test-secret-only-for-these-tests';
 
-describeDb('deposit tokens (with a throwaway MongoDB)', () => {
+describeDb('deposition tokens (with a throwaway MongoDB)', () => {
     let app: INestApplication;
     let http: any;
     let connection: Connection;
@@ -120,7 +120,7 @@ describeDb('deposit tokens (with a throwaway MongoDB)', () => {
         expect(await tokenModel.countDocuments({})).toBe(1);
     });
 
-    it('does not let a deposit token manage tokens', async () => {
+    it('does not let a deposition token manage tokens', async () => {
         const made = await tokens.create(alice, 'Copilot', 30);
         await request(http).get('/user/tokens').set('Authorization', `Bearer ${made.token}`).expect(401);
         await request(http).post('/user/tokens').set('Authorization', `Bearer ${made.token}`).send({ name: 'x', days: 30 }).expect(401);
@@ -179,7 +179,7 @@ describeDb('deposit tokens (with a throwaway MongoDB)', () => {
         await request(http).post('/deposit').set('Authorization', `Bearer ${made.token}`).send(entry).expect(201);
     });
 
-    it('does not let a deposit token edit, publish, delete or list private entries', async () => {
+    it('does not let a deposition token edit, publish, delete or list private entries', async () => {
         const made = await tokens.create(alice, 'Copilot', 30);
         const res = await request(http).post('/deposit').set('Authorization', `Bearer ${made.token}`).send(entry).expect(201);
         const auth = { Authorization: `Bearer ${made.token}` };

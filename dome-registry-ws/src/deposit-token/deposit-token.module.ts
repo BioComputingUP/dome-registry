@@ -10,7 +10,7 @@ import { DepositTokenGuard } from './deposit-token.guard';
 import { DepositTokenService } from './deposit-token.service';
 import { SameOriginGuard } from './same-origin.guard';
 
-// Deposit tokens: people make them in their menu, and programs such as DOME Copilot
+// Deposition tokens: people make them in their menu, and programs such as DOME Copilot
 // use them to save private entries for them. Nothing else in the Registry changes.
 @Module({
     imports: [

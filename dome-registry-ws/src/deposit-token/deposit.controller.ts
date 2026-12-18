@@ -9,9 +9,9 @@ import { DepositTokenGuard } from './deposit-token.guard';
 export const DEPOSITS_PER_HOUR = 30;
 const HOUR = 3_600_000;
 
-// Saves an entry with a deposit token. The entry is private and belongs to the
+// Saves an entry with a deposition token. The entry is private and belongs to the
 // token's owner, exactly as if they had saved it on the Registry's Copilot page.
-@ApiTags('deposit tokens')
+@ApiTags('deposition tokens')
 @ApiBearerAuth()
 @Controller('deposit')
 @UseGuards(DepositTokenGuard)
@@ -21,13 +21,13 @@ export class DepositController {
     constructor(private readonly reviews: ReviewService) {}
 
     @Get()
-    @ApiOperation({ summary: 'Check a deposit token: whose it is' })
+    @ApiOperation({ summary: 'Check a deposition token: whose it is' })
     whoami(@User() user) {
         return { name: user.name ?? '', orcid: user.orcid ?? '' };
     }
 
     @Post()
-    @ApiOperation({ summary: 'Save a private entry with a deposit token (Authorization: Bearer dome_...)' })
+    @ApiOperation({ summary: 'Save a private entry with a deposition token (Authorization: Bearer dome_...)' })
     async deposit(@User() user, @Body() body: unknown) {
         this.limit(String(user._id));
         const { review } = await this.reviews.create(toDepositReview(body) as any, user);

@@ -1,6 +1,6 @@
 <div class="container tokens-page">
-  <h1>Deposit tokens</h1>
-  <p class="lead">A deposit token lets DOME Copilot save entries to your account, so you can finish them here.</p>
+  <h1>Deposition tokens</h1>
+  <p class="lead">A deposition token lets DOME Copilot save entries to your account, so you can finish them here.</p>
 
   <section class="card p-4 text-center" *ngIf="!user?.auth; else signedIn">
     <h2 class="h5">Sign in to manage your tokens</h2>
@@ -23,7 +23,7 @@
       <h2 class="h5">Copy this token now</h2>
       <p>It is shown only once. If you lose it, cancel it and make a new one.</p>
       <div class="input-group mb-3">
-        <input class="form-control font-monospace" type="text" [value]="newToken" readonly aria-label="Your new deposit token" (focus)="$any($event.target).select()">
+        <input class="form-control font-monospace" type="text" [value]="newToken" readonly aria-label="Your new deposition token" (focus)="$any($event.target).select()">
         <button class="btn btn-outline-primary" type="button" (click)="copy()"><i class="bi bi-clipboard"></i> Copy</button>
       </div>
       <button class="btn btn-secondary btn-sm align-self-start" type="button" (click)="newToken = ''">I have copied it</button>

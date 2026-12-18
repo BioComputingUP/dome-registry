@@ -22,7 +22,7 @@ export class SameOriginGuard implements CanActivate {
             if (typeof value === 'string' && value) allowed.add(value.split(',')[0].trim().toLowerCase());
         }
         if (from && allowed.has(from)) return true;
-        throw new ForbiddenException('Deposit tokens can only be managed on the DOME Registry website.');
+        throw new ForbiddenException('Deposition tokens can only be managed on the DOME Registry website.');
     }
 }
 

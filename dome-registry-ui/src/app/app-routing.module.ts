@@ -45,7 +45,7 @@ export const routes: Routes = [
   { ...params, path: 'review/:shortid', component: PageEditModernComponent },
   // Define path to the DOME Copilot (AI-assisted annotation)
   { ...params, path: 'copilot', component: DomeCopilotComponent },
-  // Define path to the deposit tokens of the signed-in user
+  // Define path to the deposition tokens of the signed-in user
   { ...params, path: 'tokens', component: DepositTokensComponent },
   // Define a path to DSW
   {...params,path:'DSW', component: SubmissionPageComponent},

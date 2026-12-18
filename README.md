@@ -70,9 +70,9 @@ npm run start:dev
 ```
 
 
-## Deposit tokens
+## Deposition tokens
 
-A deposit token lets a program, such as DOME Copilot, save entries for a person. The person signs in with ORCID, opens **Deposit tokens** in the menu under their name, and makes a token. It lasts 7, 30, 60 or 90 days, starts with `dome_`, and is shown only once. A person can have 5 tokens at a time and can cancel any of them, which stops it at once.
+A deposition token lets a program, such as DOME Copilot, save entries for a person. The person signs in with ORCID, opens **Deposition tokens** in the menu under their name, and makes a token. It lasts 7, 30, 60 or 90 days, starts with `dome_`, and is shown only once. A person can have 5 tokens at a time and can cancel any of them, which stops it at once.
 
 A token can only add private entries for its owner. It cannot change, publish or delete anything, and it cannot manage tokens. Only a SHA-256 hash of each token is stored, in the `deposittokens` collection.
 
