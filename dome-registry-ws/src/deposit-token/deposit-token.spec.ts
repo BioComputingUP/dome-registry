@@ -41,7 +41,7 @@ describeDb('deposit tokens (with a throwaway MongoDB)', () => {
                 ConfigModule.forRoot({
                     isGlobal: true,
                     ignoreEnvFile: true,
-                    load: [() => ({ auth: { jwt: { secret: SECRET, expires: '1h' } } })],
+                    load: [() => ({ auth: { jwt: { secret: SECRET, expires: '1h' } }, client: { url: 'https://registry.example.org' } })],
                 }),
                 EventEmitterModule.forRoot(),
                 MongooseModule.forRoot(MONGO!),
@@ -108,6 +108,16 @@ describeDb('deposit tokens (with a throwaway MongoDB)', () => {
         await request(http).post('/user/tokens').send({ name: 'x', days: 30 }).expect(401);
         await request(http).post('/user/tokens').set('Cookie', `jwt=${aliceLogin}`).send({ name: 'x', days: 365 }).expect(400);
         await request(http).post('/user/tokens').set('Cookie', `jwt=${aliceLogin}`).send({ name: '', days: 30 }).expect(400);
+    });
+
+    it('refuses token management from another website, even with the sign-in cookie', async () => {
+        await request(http).post('/user/tokens').set('Cookie', `jwt=${aliceLogin}`)
+            .set('Origin', 'https://evil.example').send({ name: 'x', days: 30 }).expect(403);
+        await request(http).get('/user/tokens').set('Cookie', `jwt=${aliceLogin}`)
+            .set('Origin', 'https://evil.example').expect(403);
+        await request(http).post('/user/tokens').set('Cookie', `jwt=${aliceLogin}`)
+            .set('Origin', 'https://registry.example.org').send({ name: 'x', days: 30 }).expect(201);
+        expect(await tokenModel.countDocuments({})).toBe(1);
     });
 
     it('does not let a deposit token manage tokens', async () => {

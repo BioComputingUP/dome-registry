@@ -3,12 +3,13 @@ import { ApiOperation, ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../jwt-auth/jwt-auth.guard';
 import { User } from '../user/user.decorator';
 import { CreateDepositTokenDto } from './deposit-token.dto';
+import { SameOriginGuard } from './same-origin.guard';
 import { DepositTokenService } from './deposit-token.service';
 
 // Deposit tokens of the person who is signed in with ORCID
 @ApiTags('deposit tokens')
 @Controller('user/tokens')
-@UseGuards(JwtAuthGuard)
+@UseGuards(SameOriginGuard, JwtAuthGuard)
 export class DepositTokenController {
     constructor(private readonly tokens: DepositTokenService) {}
 

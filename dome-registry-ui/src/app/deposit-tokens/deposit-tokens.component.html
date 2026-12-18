@@ -5,7 +5,7 @@
   <section class="card p-4 text-center" *ngIf="!user?.auth; else signedIn">
     <h2 class="h5">Sign in to manage your tokens</h2>
     <p>Tokens belong to your ORCID account.</p>
-    <a class="btn btn-primary" [href]="login"><i class="bi bi-box-arrow-in-right"></i> Sign in with ORCID</a>
+    <a class="btn btn-primary align-self-center px-4" [href]="login"><i class="bi bi-box-arrow-in-right"></i> Sign in with ORCID</a>
   </section>
 
   <ng-template #signedIn>
@@ -14,7 +14,7 @@
       <ol class="mb-0">
         <li>Make a token here and paste it into DOME Copilot.</li>
         <li>When you save in the Copilot, the entry is added to your account as private.</li>
-        <li>Open it here to check it, then publish it as usual.</li>
+        <li>Open it here to check and finish it. It is published after the usual review.</li>
       </ol>
       <p class="text-muted small mt-3 mb-0">A token can only add private entries. It cannot change, publish or delete anything. Cancel it at any time.</p>
     </section>
@@ -26,7 +26,7 @@
         <input class="form-control font-monospace" type="text" [value]="newToken" readonly aria-label="Your new deposit token" (focus)="$any($event.target).select()">
         <button class="btn btn-outline-primary" type="button" (click)="copy()"><i class="bi bi-clipboard"></i> Copy</button>
       </div>
-      <button class="btn btn-secondary btn-sm" type="button" (click)="newToken = ''">I have copied it</button>
+      <button class="btn btn-secondary btn-sm align-self-start" type="button" (click)="newToken = ''">I have copied it</button>
     </section>
 
     <section class="card p-4 mb-4">
