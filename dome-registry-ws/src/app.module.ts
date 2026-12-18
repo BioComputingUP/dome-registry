@@ -19,6 +19,7 @@ import { EmailModule } from "./Email-system/email-client.module";
 import { MailerModule } from "@nestjs-modules/mailer";
 import {newReviewModule} from "./review-new/new-review.module";
 import { DomeCopilotModule } from "./dome-copilot/dome-copilot.module";
+import { DepositTokenModule } from "./deposit-token/deposit-token.module";
 
 import {StatModule} from "./stat/stat.module";
 @Module({
@@ -76,6 +77,7 @@ import {StatModule} from "./stat/stat.module";
         jsonldModule,
         newReviewModule,
         DomeCopilotModule,
+        DepositTokenModule,
   
        
         StatModule
