@@ -1,6 +1,6 @@
 <div class="container tokens-page">
   <h1>Deposition tokens</h1>
-  <p class="lead">A deposition token lets DOME Copilot save entries to your account, so you can finish them here.</p>
+  <p class="lead">A deposition token lets <a href="https://copilot.dome-ml.org" target="_blank" rel="noopener">DOME Copilot<span class="visually-hidden"> (opens in a new tab)</span></a> save entries to your account, so you can finish them here.</p>
 
   <section class="card p-4 text-center" *ngIf="!user?.auth; else signedIn">
     <h2 class="h5">Sign in to manage your tokens</h2>
@@ -12,9 +12,9 @@
     <section class="card p-4 mb-4">
       <h2 class="h5">How it works</h2>
       <ol class="mb-0">
-        <li>Make a token here and paste it into DOME Copilot.</li>
+        <li>Make a token here and paste it into <a href="https://copilot.dome-ml.org" target="_blank" rel="noopener">DOME Copilot<span class="visually-hidden"> (opens in a new tab)</span></a> at copilot.dome-ml.org.</li>
         <li>When you save in the Copilot, the entry is added to your account as private.</li>
-        <li>Open it here to check and finish it. It is published after the usual review.</li>
+        <li>Open it here to check it and submit it to be reviewed and released on the DOME Registry.</li>
       </ol>
       <p class="text-muted small mt-3 mb-0">A token can only add private entries. It cannot change, publish or delete anything. Cancel it at any time.</p>
     </section>
@@ -68,11 +68,6 @@
         </div>
       </form>
       <p class="text-muted small mt-2 mb-0">You can have 5 tokens at a time.</p>
-    </section>
-
-    <section class="card p-4">
-      <h2 class="h5">For developers</h2>
-      <p>Send the entry as JSON to <code>{{ depositUrl }}</code> with the header <code>Authorization: Bearer</code> and your token. The fields are the same as in the API documentation for entries.</p>
     </section>
   </ng-template>
 </div>

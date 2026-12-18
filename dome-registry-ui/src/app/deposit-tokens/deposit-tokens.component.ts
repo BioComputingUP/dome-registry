@@ -35,10 +35,6 @@ export class DepositTokensComponent implements OnInit {
     return this.authService.user;
   }
 
-  public get depositUrl(): string {
-    return this.tokenService.depositUrl;
-  }
-
   ngOnInit(): void {
     this.load();
   }
